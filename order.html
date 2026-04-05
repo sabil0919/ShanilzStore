@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Mobile Legends - ShanilzStore</title>
+    <style>
+        /* CSS ASLI LU - TIDAK ADA YANG DIUBAH */
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: #05070a; color: white; min-height: 100vh; background-image: radial-gradient(circle at top, #1a202c 0%, #05070a 100%); padding-bottom: 50px; }
+        .container { max-width: 500px; margin: auto; }
+
+        .hero-header { width: 100%; height: 200px; background: url('hero-ml.jpg') no-repeat center center; background-size: cover; position: relative; border-bottom: 3px solid #3b82f6; }
+        .hero-overlay { position: absolute; bottom: 0; width: 100%; height: 100%; background: linear-gradient(to top, #05070a, transparent); display: flex; align-items: flex-end; padding: 20px; }
+        .game-title { font-size: 28px; font-weight: 900; font-style: italic; text-transform: uppercase; color: #fff; text-shadow: 0 0 10px #3b82f6; }
+
+        .section-card { background: rgba(26, 32, 44, 0.8); margin: 15px; border-radius: 20px; padding: 20px; border: 1px solid #334155; backdrop-filter: blur(10px); }
+        .step-title { color: #3b82f6; font-size: 14px; font-weight: 800; margin-bottom: 15px; text-transform: uppercase; display: flex; align-items: center; gap: 8px; }
+        .step-number { background: #3b82f6; color: #fff; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; }
+
+        .input-group { display: flex; gap: 10px; width: 100%; justify-content: space-between; }
+        input { background: #0f172a; border: 1px solid #334155; padding: 12px; border-radius: 12px; color: white; outline: none; transition: 0.3s; font-size: 14px; }
+        #userId { flex: 7; width: 65%; } 
+        #zoneId { flex: 3; width: 30%; } 
+
+        .tab-menu { display: flex; gap: 10px; margin-bottom: 20px; }
+        .tab-btn { flex: 1; padding: 12px; border-radius: 12px; border: 1px solid #334155; background: #1e293b; color: #94a3b8; font-weight: bold; cursor: pointer; text-align: center; }
+        .tab-btn.active { background: #3b82f6; color: white; border-color: #60a5fa; box-shadow: 0 0 10px rgba(59, 130, 246, 0.5); }
+
+        .nominal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .nominal-card { background: #1e293b; border: 1px solid #334155; border-radius: 15px; padding: 15px 10px; cursor: pointer; text-align: center; transition: 0.2s; }
+        .nominal-card.active { border-color: #a3e635; background: rgba(163, 230, 53, 0.1); border-width: 2px; transform: scale(1.02); }
+        .item-name { font-size: 12px; margin-bottom: 8px; display: block; min-height: 35px; color: #fff; }
+        .item-price { display: block; background: #3b82f6; color: white; font-size: 12px; font-weight: 900; padding: 8px; border-radius: 10px; }
+
+        .modal { display: none; position: fixed; z-index: 100; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); align-items: center; justify-content: center; padding: 20px; }
+        .modal-content { background: #1a202c; padding: 25px; border-radius: 20px; text-align: center; max-width: 400px; width: 100%; border: 1px solid #3b82f6; box-shadow: 0 0 30px rgba(59, 130, 246, 0.3); }
+        .qris-img { width: 100%; border-radius: 10px; margin: 15px 0; border: 2px solid #fff; }
+
+        .btn-order { margin: 20px 15px; background: #3b82f6; color: white; padding: 18px; border-radius: 15px; font-weight: 900; text-transform: uppercase; border: none; width: calc(100% - 30px); cursor: pointer; transition: 0.3s; }
+        .btn-order:hover { background: #2563eb; transform: translateY(-2px); }
+
+        /* STYLE BARU RINCIAN PEMBAYARAN */
+        .rincian-box { text-align: left; background: rgba(255,255,255,0.05); padding: 12px; border-radius: 12px; margin-bottom: 15px; font-size: 13px; }
+        .rincian-row { display: flex; justify-content: space-between; margin-bottom: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="hero-header"><div class="hero-overlay"><h1 class="game-title">Mobile Legends</h1></div></div>
+
+    <div class="section-card">
+        <div class="step-title"><span class="step-number">1</span> Masukkan ID & Zone</div>
+        <div class="input-group">
+            <input type="number" id="userId" placeholder="User ID">
+            <input type="number" id="zoneId" placeholder="(Zone)">
+        </div>
+    </div>
+
+    <div class="section-card">
+        <div class="step-title"><span class="step-number">2</span> Pilih Nominal</div>
+        <div class="tab-menu">
+            <div id="tab-dm" class="tab-btn active" onclick="switchTab('dm')">DIAMOND</div>
+            <div id="tab-wp" class="tab-btn" onclick="switchTab('wp')">WEEKLY PASS</div>
+        </div>
+
+        <div id="grid-dm" class="nominal-grid">
+            <div class="nominal-card" onclick="selectItem(this, '18 (17+1 Bonus) Diamonds', 'Rp 6.495')"><span class="item-name"><b>18 Diamonds</b><br>(17 + 1 Bonus)</span><span class="item-price">Rp 6.495</span></div>
+            <div class="nominal-card" onclick="selectItem(this, '28 (25+3 Bonus) Diamonds', 'Rp 9.700')"><span class="item-name"><b>28 Diamonds</b><br>(25 + 3 Bonus)</span><span class="item-price">Rp 9.700</span></div>
+            <div class="nominal-card" onclick="selectItem(this, '44 (40+4 Bonus) Diamonds', 'Rp 13.295')"><span class="item-name"><b>44 Diamonds</b><br>(40 + 4 Bonus)</span><span class="item-price">Rp 13.295</span></div>
+            <div class="nominal-card" onclick="selectItem(this, '85 (77+8 Bonus) Diamonds', 'Rp 24.895')"><span class="item-name"><b>85 Diamonds</b><br>(77 + 8 Bonus)</span><span class="item-price">Rp 24.895</span></div>
+            <div class="nominal-card" onclick="selectItem(this, '184 (167+17 Bonus) Diamonds', 'Rp 52.895')"><span class="item-name"><b>184 Diamonds</b><br>(167 + 17 Bonus)</span><span class="item-price">Rp 52.895</span></div>
+            <div class="nominal-card" onclick="selectItem(this, '296 (256+40 Bonus) Diamonds', 'Rp 82.495')"><span class="item-name"><b>296 Diamonds</b><br>(256 + 40 Bonus)</span><span class="item-price">Rp 82.495</span></div>
+        </div>
+
+        <div id="grid-wp" class="nominal-grid" style="display: none;">
+            <div class="nominal-card" onclick="selectItem(this, 'Weekly Diamond Pass', 'Rp 29.449')"><span class="item-name"><b>Weekly Pass</b><br>(WDP)</span><span class="item-price">Rp 29.449</span></div>
+            <div class="nominal-card" onclick="selectItem(this, '2x Weekly Pass', 'Rp 57.398')"><span class="item-name"><b>2x Weekly Pass</b></span><span class="item-price">Rp 57.398</span></div>
+        </div>
+    </div>
+
+    <button class="btn-order" onclick="openPayment()">Beli Sekarang</button>
+</div>
+
+<div id="qrisModal" class="modal">
+    <div class="modal-content">
+        <h2 style="margin-bottom: 15px; font-style: italic;">KONFIRMASI</h2>
+        
+        <div class="rincian-box">
+            <div class="rincian-row"><span>Produk:</span><span id="label-produk">-</span></div>
+            <div class="rincian-row"><span>Harga:</span><span id="label-harga">-</span></div>
+            <div class="rincian-row" style="color: #ff6b6b;"><span>Admin:</span><span>Rp 600</span></div>
+            <hr style="border:0; border-top:1px dashed #334155; margin:8px 0;">
+            <div class="rincian-row" style="font-weight:bold; color: #a3e635; font-size: 15px;">
+                <span>Total Bayar:</span><span id="label-total">-</span>
+            </div>
+        </div>
+
+        <p style="font-size: 11px; color: #94a3b8;">Silahkan Scan QRIS di bawah ini:</p>
+        <img src="qris.jpg" class="qris-img">
+        
+        <button onclick="sendToWA()" class="btn-order" style="margin:0; width:100%">SAYA SUDAH BAYAR</button>
+        <p onclick="closeModal()" style="margin-top: 15px; cursor: pointer; color: #ef4444; font-weight: bold; font-size: 13px;">BATAL</p>
+    </div>
+</div>
+
+<script>
+    let selectedItem = ""; 
+    let selectedPriceText = "";
+    let totalBayar = 0;
+
+    function switchTab(type) {
+        document.getElementById('tab-dm').classList.toggle('active', type === 'dm');
+        document.getElementById('tab-wp').classList.toggle('active', type === 'wp');
+        document.getElementById('grid-dm').style.display = (type === 'dm') ? 'grid' : 'none';
+        document.getElementById('grid-wp').style.display = (type === 'wp') ? 'grid' : 'none';
+        document.querySelectorAll('.nominal-card').forEach(c => c.classList.remove('active'));
+        selectedItem = ""; selectedPriceText = "";
+    }
+
+    function selectItem(el, name, price) {
+        document.querySelectorAll('.nominal-card').forEach(c => c.classList.remove('active'));
+        el.classList.add('active');
+        selectedItem = name; 
+        selectedPriceText = price;
+        
+        // Logika itung admin otomatis
+        let hargaAngka = parseInt(price.replace(/[^0-9]/g, ''));
+        totalBayar = hargaAngka + 600;
+    }
+
+    function openPayment() {
+        const uid = document.getElementById('userId').value;
+        const zid = document.getElementById('zoneId').value;
+        if(!uid || !zid || !selectedItem) {
+            alert("Lengkapi ID dan pilih nominal dulu, Boss!");
+            return;
+        }
+
+        // Isi data ke modal
+        document.getElementById('label-produk').innerText = selectedItem;
+        document.getElementById('label-harga').innerText = selectedPriceText;
+        document.getElementById('label-total').innerText = "Rp " + totalBayar.toLocaleString('id-ID');
+
+        document.getElementById('qrisModal').style.display = 'flex';
+    }
+
+    function closeModal() { 
+        document.getElementById('qrisModal').style.display = 'none'; 
+    }
+
+    function sendToWA() {
+        const uid = document.getElementById('userId').value;
+        const zid = document.getElementById('zoneId').value;
+        const totalFinalText = "Rp " + totalBayar.toLocaleString('id-ID');
+        const nomorWA = "6289520048736"; 
+        
+        const text = `*ORDER MOBILE LEGENDS*\n\n` +
+                     `ID: ${uid} (${zid})\n` +
+                     `Order: ${selectedItem}\n` +
+                     `Harga: ${selectedPriceText}\n` +
+                     `Admin: Rp 600\n` +
+                     `*Total Bayar: ${totalFinalText}*\n\n` +
+                     `Status: Sudah Bayar (Cek QRIS)`;
+                     
+        window.open(`https://wa.me/${nomorWA}?text=${encodeURIComponent(text)}`, '_blank');
+    }
+</script>
+</body>
+</html>

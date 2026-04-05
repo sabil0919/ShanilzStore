@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check Transaksi - ShanilzStore</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: #0f121a; color: white; padding: 15px; }
+        .container { max-width: 500px; margin: auto; }
+        .title-header { font-size: 24px; font-weight: 900; font-style: italic; margin-bottom: 20px; text-shadow: 2px 2px #3b82f6; text-align: center; }
+        .card { background: #1a202c; border-radius: 20px; padding: 25px; margin-bottom: 15px; border: 1px solid #2d3748; }
+        h3 { font-size: 14px; color: #3b82f6; margin-bottom: 20px; font-weight: bold; text-transform: uppercase; }
+        
+        .input-lacak { width: 100%; padding: 18px; border-radius: 12px; border: 1px solid #2d3748; background: #0f121a; color: white; font-size: 14px; outline: none; margin-bottom: 15px; }
+        .btn-lacak { width: 100%; background: #3b82f6; color: white; border: none; padding: 15px; border-radius: 12px; font-weight: bold; cursor: pointer; text-transform: uppercase; }
+        
+        #result-lacak { display: none; margin-top: 20px; padding: 20px; border-radius: 15px; background: #0f121a; border-left: 5px solid #a3e635; }
+        .status-badge { background: #a3e635; color: black; padding: 5px 10px; border-radius: 8px; font-weight: bold; font-size: 12px; }
+        .back-btn { display: block; text-align: center; margin-top: 20px; color: #718096; text-decoration: none; font-size: 13px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1 class="title-header">SHANILZ STORE</h1>
+
+    <div class="card">
+        <h3>CHECK TRANSAKSI KAMU</h3>
+        <input type="text" id="order_id" class="input-lacak" placeholder="Masukkan Nomor Pesanan / No. WA">
+        <button class="btn-lacak" onclick="searchOrder()">CARI PESANAN</button>
+    </div>
+
+    <div id="result-lacak" class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+            <span style="font-size: 12px; color: #718096;">Status Pesanan:</span>
+            <span class="status-badge">SUKSES / BERHASIL</span>
+        </div>
+        <p style="font-size: 14px; margin-bottom: 5px;">Produk: <span id="out-produk" style="color: #3b82f6;">-</span></p>
+        <p style="font-size: 14px;">ID Tujuan: <span id="out-id" style="color: #3b82f6;">-</span></p>
+        <hr style="border: 0; border-top: 1px solid #2d3748; margin: 15px 0;">
+        <p style="font-size: 11px; color: #718096; text-align: center;">Jika pesanan belum masuk, hubungi Admin via WA</p>
+    </div>
+
+    <a href="index.html" class="back-btn">← Kembali ke Beranda</a>
+</div>
+
+<script>
+    function searchOrder() {
+        const id = document.getElementById('order_id').value;
+        if(!id) return alert("Isi Nomor Pesanan dulu!");
+
+        // Ini cuma simulasi biar pembeli lu seneng, karena web lu belum ada database-nya
+        document.getElementById('out-produk').innerText = "Diamond Mobile Legends / FF";
+        document.getElementById('out-id').innerText = id;
+        document.getElementById('result-lacak').style.display = 'block';
+        
+        // Kasih efek loading dikit
+        const btn = document.querySelector('.btn-lacak');
+        btn.innerText = "MENCARI...";
+        setTimeout(() => {
+            btn.innerText = "CARI PESANAN";
+        }, 1000);
+    }
+</script>
+
+</body>
+</html>

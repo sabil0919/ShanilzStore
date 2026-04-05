@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShanilzStore - Top-Up Edition</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+        
+        body { 
+            background-color: #05070a; 
+            color: white; 
+            min-height: 100vh; 
+            overflow-x: hidden; 
+            position: relative; 
+            background-image: radial-gradient(circle at center, #1a202c 0%, #05070a 100%);
+        }
+
+        #particle-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+
+        .side-deco { position: fixed; opacity: 0.3; z-index: -1; pointer-events: none; filter: drop-shadow(0 0 10px #3b82f6); }
+        .deco-left { top: -50px; left: -50px; width: 200px; transform: rotate(-15deg); }
+        .deco-right { bottom: -50px; right: -50px; width: 250px; transform: rotate(10deg); }
+
+        .container { max-width: 500px; margin: auto; padding: 20px; text-align: center; position: relative; z-index: 1; }
+
+        .promo-banner { 
+            width: 100%; 
+            height: 180px; 
+            background-image: url('banner-pro.jpg'); 
+            background-size: cover; 
+            background-position: center; 
+            border-radius: 20px; 
+            border: 3px solid #334155; 
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.5); 
+            margin-bottom: 25px; 
+            position: relative;
+            overflow: hidden;
+        }
+        .promo-banner::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; width: 100%; height: 50%;
+            background: linear-gradient(to top, rgba(5,7,10,1) 0%, rgba(5,7,10,0) 100%);
+        }
+
+        .title-header { 
+            font-size: 32px; 
+            font-weight: 900; 
+            font-style: italic; 
+            color: #fff; 
+            text-transform: uppercase; 
+            margin-bottom: 5px;
+            animation: neonGlow 2s ease-in-out infinite alternate;
+        }
+        @keyframes neonGlow {
+            0% { text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px #3b82f6, 0 0 20px #3b82f6, 0 0 30px #3b82f6; }
+            100% { text-shadow: 0 0 2px #fff, 0 0 5px #fff, 0 0 7px #3b82f6, 0 0 10px #3b82f6, 0 0 15px #3b82f6; }
+        }
+        .subtitle { font-size: 13px; color: #a3e635; font-weight: bold; margin-bottom: 30px; letter-spacing: 1px;}
+
+        /* MENU UTAMA - VERSI TANPA FOTO */
+        .category-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 35px; }
+        .cat-card { 
+            background: rgba(26, 32, 44, 0.8); 
+            backdrop-filter: blur(5px); 
+            border: 1px solid #334155; 
+            border-radius: 15px; 
+            padding: 15px; 
+            transition: 0.3s; 
+            cursor: pointer; 
+            text-decoration: none; 
+            color: white; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+        }
+        .cat-card:hover { border-color: #3b82f6; box-shadow: 0 0 20px rgba(59, 130, 246, 0.6); transform: translateY(-3px); }
+        .cat-card.active { border-color: #a3e635; background: rgba(163, 230, 53, 0.15); box-shadow: 0 0 15px rgba(163, 230, 53, 0.4); }
+        
+        .cat-name { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* SECTION PILIH GAME */
+        #game-section { display: none; margin-top: 30px; border-top: 2px dashed #334155; padding-top: 30px; }
+        .game-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .game-card { background: rgba(26, 32, 44, 0.6); border-radius: 15px; padding: 15px; border: 1px solid #334155; text-decoration: none; color: white; position: relative; transition: 0.3s; display: block; overflow: hidden; }
+        .game-card:hover:not(.soon) { border-color: #a3e635; box-shadow: 0 0 15px rgba(163, 230, 53, 0.4); transform: scale(1.03); }
+
+        .game-img-box { 
+            width: 65px !important; height: 65px !important; 
+            border-radius: 50%; border: 2px solid #334155; 
+            margin: 0 auto 10px; overflow: hidden !important; 
+            display: flex; align-items: center; justify-content: center; background: #000;
+        }
+        .game-img-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+        .soon { opacity: 0.4; filter: grayscale(1); cursor: not-allowed; }
+        .badge-soon { position: absolute; top: 5px; right: 8px; background: #ef4444; font-size: 8px; padding: 2px 6px; border-radius: 4px; font-weight: bold; text-transform: uppercase; }
+
+        .footer { margin-top: 70px; font-size: 11px; color: #4a5568; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<canvas id="particle-canvas"></canvas>
+
+<img src="hiasan-kiri.png" alt="Deco Left" class="side-deco deco-left">
+<img src="hiasan-kanan.png" alt="Deco Right" class="side-deco deco-right">
+
+<div class="container">
+    
+    <div class="promo-banner"></div>
+
+    <h1 class="title-header">SHANILZ STORE</h1>
+    <p class="subtitle">PREMIUM TOP UP • FAST & SECURE</p>
+
+    <div class="category-grid">
+        <div id="btn-mobile" class="cat-card" onclick="showGames('mobile')">
+            <div class="cat-name">Mobile Game</div>
+        </div>
+        <div id="btn-pc" class="cat-card" onclick="showGames('pc')">
+            <div class="cat-name">PC Game</div>
+        </div>
+        <a href="lacak.html" class="cat-card" style="grid-column: span 2;">
+            <div class="cat-name">Lacak Pesanan</div>
+        </a>
+    </div>
+
+    <div id="game-section">
+        <p id="game-label" style="color: #a3e635; font-weight: 800; font-size: 13px; margin-bottom: 25px; text-transform: uppercase; text-shadow: 0 0 5px #a3e635;">-- PILIH GAME FAVORITMU --</p>
+        
+        <div id="grid-mobile" class="game-grid">
+            <a href="order.html" class="game-card">
+                <div class="game-img-box"><img src="game-ml.jpg" alt="ML"></div>
+                <div style="font-size: 12px; font-weight: 700;">Mobile Legends</div>
+            </a>
+            <a href="order-ff.html" class="game-card">
+                <div class="game-img-box"><img src="game-ff.jpg" alt="FF"></div>
+                <div style="font-size: 12px; font-weight: 700;">Free Fire</div>
+            </a>
+            <a href="order-roblox.html" class="game-card">
+                <div class="game-img-box"><img src="game-roblox.jpg" alt="Roblox"></div>
+                <div style="font-size: 12px; font-weight: 700;">Roblox</div>
+            </a>
+            <a href="order-val.html" class="game-card">
+                <div class="game-img-box"><img src="game-val.jpg" alt="Valorant"></div>
+                <div style="font-size: 12px; font-weight: 700;">Valorant</div>
+            </a>
+            <div class="game-card soon">
+                <span class="badge-soon">SOON</span>
+                <div class="game-img-box"><img src="game-hok.jpg" alt="HOK"></div>
+                <div style="font-size: 12px;">Honor of Kings</div>
+            </div>
+            <div class="game-card soon">
+                <span class="badge-soon">SOON</span>
+                <div class="game-img-box"><img src="game-pubg.jpg" alt="PUBG"></div>
+                <div style="font-size: 12px;">PUBG Mobile</div>
+            </div>
+        </div>
+
+        <div id="grid-pc" class="game-grid" style="display: none;">
+            <div class="game-card soon">
+                <span class="badge-soon">SOON</span>
+                <div class="game-img-box"><img src="game-df.jpg" alt="Delta Force"></div>
+                <div style="font-size: 12px; font-weight: 700;">Delta Force</div>
+            </div>
+            <div class="game-card soon">
+                <span class="badge-soon">SOON</span>
+                <div class="game-img-box"><img src="game-pb.jpg" alt="Point Blank"></div>
+                <div style="font-size: 12px; font-weight: 700;">Point Blank</div>
+            </div>
+        </div>
+    </div>
+
+    <p class="footer">© 2026 ShanilzStore ID. All Rights Reserved.</p>
+</div>
+
+<script>
+    const canvas = document.getElementById('particle-canvas'); const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+    let particles = [];
+    class Particle {
+        constructor(){ this.x = Math.random()*canvas.width; this.y = Math.random()*canvas.height; this.vX = (Math.random()-0.5)*0.3; this.vY = (Math.random()-0.5)*0.3; this.s = Math.random()*1.2; }
+        update(){ this.x+=this.vX; this.y+=this.vY; if(this.x<0||this.x>canvas.width)this.vX*=-1; if(this.y<0||this.y>canvas.height)this.vY*=-1; }
+        draw(){ ctx.fillStyle='rgba(59,130,246,0.2)'; ctx.beginPath(); ctx.arc(this.x,this.y,this.s,0,Math.PI*2); ctx.fill(); }
+    }
+    function init(){ for(let i=0;i<40;i++)particles.push(new Particle()); } init();
+    function anim(){ ctx.clearRect(0,0,canvas.width,canvas.height); particles.forEach(p=>{p.update();p.draw();}); requestAnimationFrame(anim); } anim();
+    
+    function showGames(type) {
+        document.getElementById('game-section').style.display = 'block';
+        const gMobile = document.getElementById('grid-mobile');
+        const gPC = document.getElementById('grid-pc');
+        const bMobile = document.getElementById('btn-mobile');
+        const bPC = document.getElementById('btn-pc');
+        const label = document.getElementById('game-label');
+
+        if(type === 'mobile') {
+            gMobile.style.display = 'grid';
+            gPC.style.display = 'none';
+            bMobile.classList.add('active');
+            bPC.classList.remove('active');
+            label.innerText = "-- DAFTAR MOBILE GAME --";
+        } else {
+            gMobile.style.display = 'none';
+            gPC.style.display = 'grid';
+            bMobile.classList.remove('active');
+            bPC.classList.add('active');
+            label.innerText = "-- DAFTAR PC GAME --";
+        }
+        
+        window.scrollTo({ top: document.getElementById('game-section').offsetTop - 20, behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>

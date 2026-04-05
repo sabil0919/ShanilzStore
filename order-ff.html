@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Free Fire - ShanilzStore</title>
+    <style>
+        /* CSS ASLI LU - TIDAK ADA YANG DIUBAH */
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+        
+        body { 
+            background-color: #05070a; 
+            color: white; 
+            min-height: 100vh;
+            background-image: radial-gradient(circle at top, #2d0a0a 0%, #05070a 100%);
+            padding-bottom: 40px;
+            overflow-x: hidden; 
+            position: relative;
+        }
+
+        .karakter-deco {
+            position: fixed;
+            bottom: -50px; 
+            right: -80px; 
+            width: 320px; 
+            opacity: 0.2; 
+            z-index: -1; 
+            pointer-events: none; 
+            filter: drop-shadow(0 0 15px #ef4444); 
+        }
+
+        .container { max-width: 500px; margin: auto; position: relative; z-index: 1; }
+
+        .hero-header {
+            width: 100%; height: 220px;
+            background: url('hero-ff.jpg') no-repeat center center;
+            background-size: cover; position: relative;
+            border-bottom: 3px solid #ef4444;
+            box-shadow: 0 5px 25px rgba(239, 68, 68, 0.5);
+            margin-bottom: -40px;
+        }
+        .hero-overlay {
+            position: absolute;
+            bottom: 0; width: 100%; height: 70%;
+            background: linear-gradient(to top, #05070a, transparent);
+            display: flex; align-items: flex-end;
+            padding: 20px 20px 50px 20px;
+        }
+        .game-title { 
+            font-size: 32px; font-weight: 900; font-style: italic; 
+            text-transform: uppercase; color: #fff;
+            text-shadow: 0 0 15px #ef4444, 0 0 5px #fff;
+            letter-spacing: 2px;
+        }
+
+        .section-card { 
+            background: rgba(30, 10, 10, 0.7); 
+            margin: 15px; border-radius: 20px; 
+            padding: 20px; border: 1px solid #4a1a1a;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        .step-title { 
+            color: #ef4444; font-size: 14px; font-weight: 800; 
+            margin-bottom: 15px; text-transform: uppercase; 
+            display: flex; align-items: center; gap: 8px;
+        }
+        .step-number { 
+            background: #ef4444; color: #fff; width: 24px; height: 24px; 
+            border-radius: 50%; display: flex; align-items: center; 
+            justify-content: center; font-size: 13px; font-weight: bold;
+        }
+
+        input { 
+            width: 100%; background: #0f0505; border: 1px solid #4a1a1a; 
+            padding: 15px; border-radius: 12px; color: white; outline: none;
+            transition: 0.3s; font-size: 16px;
+        }
+        input:focus { border-color: #ef4444; box-shadow: 0 0 10px rgba(239, 68, 68, 0.4); }
+
+        .tab-menu { display: flex; gap: 10px; margin-bottom: 18px; }
+        .tab-btn { 
+            flex: 1; padding: 12px; border-radius: 12px; border: 1px solid #4a1a1a;
+            background: #1e0a0a; color: #94a3b8; font-weight: bold; cursor: pointer;
+            text-align: center; font-size: 14px; text-transform: uppercase;
+        }
+        .tab-btn.active { background: #ef4444; color: white; border-color: #ff6b6b; box-shadow: 0 0 15px rgba(239, 68, 68, 0.5); }
+
+        .nominal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .nominal-card { 
+            background: #1e0a0a; border: 1px solid #4a1a1a; 
+            border-radius: 18px; padding: 15px; cursor: pointer; transition: 0.3s;
+            position: relative; overflow: hidden; text-align: center;
+        }
+        .nominal-card.active { border-color: #a3e635; background: rgba(163, 230, 53, 0.1); transform: scale(1.03); border-width: 2px; }
+        
+        .item-name { font-size: 13px; font-weight: 700; margin-bottom: 8px; display: block; color: #fff; }
+        .item-price { 
+            display: block; background: #ef4444; color: white; 
+            font-size: 13px; font-weight: 900; padding: 6px; 
+            border-radius: 8px; text-align: center;
+        }
+
+        .btn-order {
+            margin: 20px 15px; background: #ef4444; color: white;
+            padding: 18px; border-radius: 15px; font-weight: 900;
+            text-transform: uppercase; border: none; width: calc(100% - 30px);
+            cursor: pointer; box-shadow: 0 5px 20px rgba(239, 68, 68, 0.5);
+            transition: 0.3s; font-size: 16px; letter-spacing: 1px;
+        }
+
+        /* MODAL QRIS */
+        .modal { display: none; position: fixed; z-index: 100; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); align-items: center; justify-content: center; padding: 20px; backdrop-filter: blur(5px); }
+        .modal-content { background: #1a0a0a; padding: 25px; border-radius: 25px; text-align: center; max-width: 420px; width: 100%; border: 2px solid #ef4444; box-shadow: 0 0 30px rgba(239, 68, 68, 0.4); }
+        .qris-img { width: 100%; border-radius: 15px; margin: 18px 0; border: 3px solid #fff; }
+        
+        /* STYLE BARU RINCIAN PEMBAYARAN */
+        .rincian-box { text-align: left; background: rgba(255,255,255,0.05); padding: 12px; border-radius: 12px; margin-bottom: 15px; font-size: 13px; border: 1px solid #4a1a1a; }
+        .rincian-row { display: flex; justify-content: space-between; margin-bottom: 5px; }
+
+        .btn-wa { background: #25d366; color: white; padding: 15px; border-radius: 12px; font-weight: 900; text-transform: uppercase; border: none; width: 100%; cursor: pointer; margin-top: 15px; box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4); }
+    </style>
+</head>
+<body>
+
+<img src="karakter-ff.png" alt="FF Karakter Deco" class="karakter-deco">
+
+<div class="container">
+    <div class="hero-header">
+        <div class="hero-overlay">
+            <h1 class="game-title">Free Fire</h1>
+        </div>
+    </div>
+
+    <div class="section-card">
+        <div class="step-title"><span class="step-number">1</span> Masukkan ID Pemain</div>
+        <input type="number" id="playerId" placeholder="Masukkan Player ID">
+    </div>
+
+    <div class="section-card">
+        <div class="step-title"><span class="step-number">2</span> Pilih Nominal Top Up</div>
+        
+        <div class="tab-menu">
+            <div id="tab-dm" class="tab-btn active" onclick="switchTab('dm')">DIAMOND</div>
+            <div id="tab-mb" class="tab-btn" onclick="switchTab('mb')">MEMBERSHIP</div>
+        </div>
+
+        <div id="grid-dm" class="nominal-grid">
+            <div class="nominal-card" onclick="selectItem(this, '5 Diamonds', 'Rp 2.000')"><span class="item-name">5 Diamonds 💎</span><span class="item-price">Rp 2.000</span></div>
+            <div class="nominal-card" onclick="selectItem(this, '10 Diamonds', 'Rp 3.000')"><span class="item-name">10 Diamonds 💎</span><span class="item-price">Rp 3.000</span></div>
+            <div class="nominal-card" onclick="selectItem(this, '12 Diamonds', 'Rp 3.200')"><span class="item-name">12 Diamonds 💎</span><span class="item-price">Rp 3.200</span></div>
+            <div class="nominal-card" onclick="selectItem(this, '20 Diamonds', 'Rp 5.200')"><span class="item-name">20 Diamonds 💎</span><span class="item-price">Rp 5.200</span></div>
+            <div class="nominal-card" onclick="selectItem(this, '25 Diamonds', 'Rp 6.200')"><span class="item-name">25 Diamonds 💎</span><span class="item-price">Rp 6.200</span></div>
+            <div class="nominal-card" onclick="selectItem(this, '30 Diamonds', 'Rp 7.200')"><span class="item-name">30 Diamonds 💎</span><span class="item-price">Rp 7.200</span></div>
+            <div class="nominal-card" onclick="selectItem(this, '40 Diamonds', 'Rp 9.200')"><span class="item-name">40 Diamonds 💎</span><span class="item-price">Rp 9.200</span></div>
+            <div class="nominal-card" onclick="selectItem(this, '50 Diamonds', 'Rp 11.000')"><span class="item-name">50 Diamonds 💎</span><span class="item-price">Rp 11.000</span></div>
+            <div class="nominal-card" onclick="selectItem(this, '80 Diamonds', 'Rp 13.000')"><span class="item-name">80 Diamonds 💎</span><span class="item-price">Rp 13.000</span></div>
+            <div class="nominal-card" onclick="selectItem(this, '100 Diamonds', 'Rp 17.000')"><span class="item-name">100 Diamonds 💎</span><span class="item-price">Rp 17.000</span></div>
+            <div class="nominal-card" onclick="selectItem(this, '140 Diamonds', 'Rp 21.000')"><span class="item-name">140 Diamonds 💎</span><span class="item-price">Rp 21.000</span></div>
+            <div class="nominal-card" onclick="selectItem(this, '355 Diamonds', 'Rp 51.000')"><span class="item-name">355 Diamonds 💎</span><span class="item-price">Rp 51.000</span></div>
+            <div class="nominal-card" onclick="selectItem(this, '720 Diamonds', 'Rp 101.500')"><span class="item-name">720 Diamonds 💎</span><span class="item-price">Rp 101.500</span></div>
+        </div>
+
+        <div id="grid-mb" class="nominal-grid" style="display: none;">
+            <div class="nominal-card" onclick="selectItem(this, 'Member Mingguan', 'Rp 29.200')"><span class="item-name">Member Mingguan 🎟️</span><span class="item-price">Rp 29.200</span></div>
+            <div class="nominal-card" onclick="selectItem(this, 'Member Bulanan', 'Rp 86.200')"><span class="item-name">Member Bulanan 🏆</span><span class="item-price">Rp 86.200</span></div>
+            <div class="nominal-card" onclick="selectItem(this, 'BP Card', 'Rp 46.200')"><span class="item-name">BP Card 🎫</span><span class="item-price">Rp 46.200</span></div>
+        </div>
+    </div>
+
+    <button class="btn-order" onclick="openPayment()">Beli Sekarang</button>
+</div>
+
+<div id="qrisModal" class="modal">
+    <div class="modal-content">
+        <h2 style="font-size: 20px; color: #ef4444; text-shadow: 0 0 5px #ef4444; font-style: italic;">KONFIRMASI</h2>
+        
+        <div class="rincian-box">
+            <div class="rincian-row"><span>Produk:</span><span id="label-produk">-</span></div>
+            <div class="rincian-row"><span>Harga:</span><span id="label-harga">-</span></div>
+            <div class="rincian-row" style="color: #ff6b6b;"><span>Admin:</span><span>Rp 600</span></div>
+            <hr style="border:0; border-top:1px dashed #4a1a1a; margin:8px 0;">
+            <div class="rincian-row" style="font-weight:bold; color: #a3e635; font-size: 16px;">
+                <span>Total Bayar:</span><span id="label-total">-</span>
+            </div>
+        </div>
+
+        <p style="font-size: 12px; color: #94a3b8;">Silahkan Scan QRIS:</p>
+        <img src="qris.jpg" class="qris-img" alt="QRIS">
+        
+        <button onclick="sendToWA()" class="btn-wa">SAYA SUDAH BAYAR</button>
+        <p onclick="closeModal()" style="margin-top: 18px; cursor: pointer; font-size: 13px; color: #ef4444; font-weight: bold;">BATAL</p>
+    </div>
+</div>
+
+<script>
+    let selectedItemName = "";
+    let selectedPriceText = "";
+    let totalBayar = 0;
+
+    function switchTab(type) {
+        document.getElementById('tab-dm').classList.toggle('active', type === 'dm');
+        document.getElementById('tab-mb').classList.toggle('active', type === 'mb');
+        document.getElementById('grid-dm').style.display = (type === 'dm') ? 'grid' : 'none';
+        document.getElementById('grid-mb').style.display = (type === 'mb') ? 'grid' : 'none';
+        document.querySelectorAll('.nominal-card').forEach(card => card.classList.remove('active'));
+        selectedItemName = ""; selectedPriceText = "";
+    }
+
+    function selectItem(element, name, price) {
+        document.querySelectorAll('.nominal-card').forEach(card => card.classList.remove('active'));
+        element.classList.add('active');
+        selectedItemName = name;
+        selectedPriceText = price;
+        
+        // Itung admin otomatis
+        let hargaAngka = parseInt(price.replace(/[^0-9]/g, ''));
+        totalBayar = hargaAngka + 600;
+    }
+
+    function openPayment() {
+        const uid = document.getElementById('playerId').value;
+        if (!uid || !selectedItemName) {
+            alert("Isi Player ID dan Pilih Nominal dulu, Boss!");
+            return;
+        }
+
+        // Isi data ke modal
+        document.getElementById('label-produk').innerText = selectedItemName;
+        document.getElementById('label-harga').innerText = selectedPriceText;
+        document.getElementById('label-total').innerText = "Rp " + totalBayar.toLocaleString('id-ID');
+        
+        document.getElementById('qrisModal').style.display = 'flex';
+    }
+
+    function closeModal() { 
+        document.getElementById('qrisModal').style.display = 'none'; 
+    }
+
+    function sendToWA() {
+        const uid = document.getElementById('playerId').value;
+        const totalFinalText = "Rp " + totalBayar.toLocaleString('id-ID');
+        const nomorWA = "6289520048736"; 
+        
+        const text = `*ORDER FREE FIRE*\n\n` +
+                     `ID: ${uid}\n` +
+                     `Order: ${selectedItemName}\n` +
+                     `Harga: ${selectedPriceText}\n` +
+                     `Admin: Rp 600\n` +
+                     `*Total Bayar: ${totalFinalText}*\n\n` +
+                     `Status: Sudah Bayar (Cek QRIS)`;
+                     
+        window.open(`https://wa.me/${nomorWA}?text=${encodeURIComponent(text)}`, '_blank');
+    }
+</script>
+
+</body>
+</html>
